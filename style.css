@@ -1,10 +1,21 @@
+:root {
+    --bg: #0a0a0c;
+    --panel: #121014;
+    --pink: #ff4fa3;
+    --pink-hover: #ff73b7;
+    --pink-dim: rgba(255, 79, 163, 0.15);
+    --text: #f5e9f0;
+    --muted: #a88a9a;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background-color: darkslategrey;
+    background-color: var(--bg);
+    color: var(--text);
     overflow: auto;
     font-family: Arial, sans-serif;
 }
@@ -12,24 +23,88 @@ body {
 .controls {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
-    padding: 12px;
-    background-color: #263b3b;
-    color: white;
+    padding: 12px 16px;
+    background-color: var(--panel);
+    border-bottom: 1px solid var(--pink);
     position: sticky;
     top: 0;
     z-index: 10;
 }
 
+/* Base button: pink outline on black */
 button {
-    padding: 8px 16px;
+    padding: 8px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    color: var(--pink);
+    background-color: transparent;
+    border: 1.5px solid var(--pink);
+    border-radius: 6px;
     cursor: pointer;
-    border: none;
-    border-radius: 4px;
+    transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--pink-dim);
+    box-shadow: 0 0 10px rgba(255, 79, 163, 0.4);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+/* Start is the main action, so it's filled */
+#startBtn {
+    background-color: var(--pink);
+    color: var(--bg);
+}
+
+#startBtn:hover:not(:disabled) {
+    background-color: var(--pink-hover);
+}
+
+/* Reset is the "destructive" one, so it's quieter */
+#resetBtn {
+    color: var(--muted);
+    border-color: var(--muted);
+}
+
+#resetBtn:hover:not(:disabled) {
+    color: var(--text);
+    border-color: var(--text);
+    background-color: rgba(255, 255, 255, 0.06);
+    box-shadow: none;
+}
+
+button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+label {
+    margin-left: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#speedValue {
+    color: var(--pink);
+    font-weight: bold;
 }
 
 input[type="range"] {
     width: 180px;
+    accent-color: var(--pink);
+    cursor: pointer;
 }
 
 canvas {

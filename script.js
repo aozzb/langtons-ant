@@ -32,13 +32,13 @@ function drawGridLines() {
         ctx.lineTo(GRID_WIDTH, y + 0.5);
     }
 
-    ctx.strokeStyle = "grey";
+    ctx.strokeStyle = "#241820";
     ctx.lineWidth = 1;
     ctx.stroke();
 }
 
 function drawGrid() {
-    ctx.fillStyle = "darkslategrey";
+    ctx.fillStyle = "#0a0a0c";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     drawGridLines();
 }
@@ -131,7 +131,7 @@ function simulateStep() {
 // ---------- Rendering ----------
 
 function drawLitCells() {
-    ctx.fillStyle = "#f4d35e";
+    ctx.fillStyle = "#ff4fa3";
 
     for (let row = 0; row < ROWS; row++) {
         for (let col = 0; col < COLS; col++) {
@@ -151,7 +151,7 @@ function drawAnt() {
     // Don't draw the ant once it has walked off the edge
     if (!isValidCell(ant.row, ant.col)) return;
 
-    ctx.fillStyle = "red";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(
         ant.col * CELL_SIZE + 1,
         ant.row * CELL_SIZE + 1,
